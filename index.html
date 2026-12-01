@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Server Builder</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="logo">✦</div><div><b>AI Server Builder</b><small>Describe it. Build it.</small></div></div>
+    <div class="top-actions"><span class="status"><i></i> AI WORKSPACE</span><button id="langBtn" class="ghost">العربية</button><button id="connectBtn" class="discord">Connect Discord</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">✧ YOUR SERVER, DESIGNED BY AI</div>
+      <h1 id="headline">Build your <span>Discord server</span><br>with a simple description.</h1>
+      <p id="subhead">Tell us what kind of community you want. AI will turn your idea into a complete server structure.</p>
+    </section>
+    <section class="builder">
+      <div class="panel prompt-panel">
+        <div class="panel-head"><div><span class="step">01</span><b id="describeTitle">Describe your server</b></div><span class="muted">AI PROMPT</span></div>
+        <textarea id="prompt" placeholder="Example: Create a Tunisian roleplay server with administration, police, national guard, training, announcements, rules and voice channels..."></textarea>
+        <div class="prompt-foot"><span id="hint">Be as specific as you like. You can write in Arabic, English or French.</span><button id="generateBtn" class="primary">✦ Generate structure</button></div>
+        <div class="examples"><span>Try:</span><button class="chip" data-prompt="Create a gaming community with welcome, rules, announcements, LFG, support tickets and voice rooms.">Gaming community</button><button class="chip" data-prompt="أنشئ سيرفر حرس وطني تونسي RP فيه قيادة وإدارة وتدريب ووحدات وقنوات صوتية وكتابية.">حرس وطني RP</button></div>
+      </div>
+      <div class="panel preview-panel">
+        <div class="panel-head"><div><span class="step">02</span><b id="previewTitle">Server preview</b></div><span class="muted" id="previewState">WAITING FOR PROMPT</span></div>
+        <div id="empty" class="empty"><div class="empty-icon">⌘</div><b>Your server blueprint appears here</b><p>Describe your idea and select Generate structure.</p></div>
+        <div id="tree" class="tree hidden"></div>
+        <div class="preview-actions"><button id="copyBtn" class="ghost" disabled>Copy blueprint</button><button id="createBtn" class="primary" disabled>Connect Discord to create →</button></div>
+      </div>
+    </section>
+    <section class="features"><div><b>01 / Understand</b><span>Turn a natural-language idea into a clear plan.</span></div><div><b>02 / Preview</b><span>Review categories, channels and roles before applying.</span></div><div><b>03 / Build</b><span>Apply the approved structure through Discord's API.</span></div></section>
+    <footer>AI SERVER BUILDER <span>·</span> Secure setup · You approve changes before creation</footer>
+  </main>
+</div>
+<div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,18 @@
+const $=id=>document.getElementById(id);
+let blueprint=null, lang='en';
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+const examples={
+en:{categories:[{name:'START HERE',channels:['# welcome','# rules','# announcements']},{name:'COMMUNITY',channels:['# general-chat','# media','# suggestions','🔊 General Voice']},{name:'SUPPORT',channels:['# create-a-ticket','🔊 Support Room']}],roles:['Owner','Administrator','Moderator','Member','Newcomer']},
+ar:{categories:[{name:'البداية',channels:['# الترحيب','# القوانين','# الإعلانات']},{name:'المجتمع',channels:['# الدردشة-العامة','# الصور-والوسائط','# الاقتراحات','🔊 صوتي عام']},{name:'الدعم',channels:['# فتح-تذكرة','🔊 الدعم الصوتي']}],roles:['المالك','مدير','مشرف','عضو','عضو جديد']}
+};
+function render(data){$('empty').classList.add('hidden');$('tree').classList.remove('hidden');$('tree').innerHTML='';
+ const cats=data.categories||[];cats.forEach(c=>{const d=document.createElement('div');d.className='category';const h=document.createElement('div');h.className='category-title';h.textContent='⌄ '+c.name;d.append(h);(c.channels||[]).forEach(ch=>{const x=document.createElement('div');x.className='channel';x.textContent=ch;d.append(x)});$('tree').append(d)});
+ const r=document.createElement('div');r.className='category';const h=document.createElement('div');h.className='category-title';h.textContent='ROLES';r.append(h);const list=document.createElement('div');list.className='role-list';(data.roles||[]).forEach(role=>{const x=document.createElement('span');x.className='role';x.textContent=role;list.append(x)});r.append(list);$('tree').append(r);
+ $('copyBtn').disabled=false;$('createBtn').disabled=false;$('previewState').textContent='PREVIEW READY';
+}
+$('generateBtn').onclick=()=>{const p=$('prompt').value.trim();if(!p)return toast('اكتب وصف السيرفر أولاً.');const data=lang==='ar'?examples.ar:examples.en;blueprint={...data,description:p};render(blueprint);toast('تم إنشاء نموذج أولي للهيكلة. راجعه قبل التطبيق.')};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt});
+$('copyBtn').onclick=()=>{if(blueprint)navigator.clipboard.writeText(JSON.stringify(blueprint,null,2)).then(()=>toast('Copied!')).catch(()=>toast('Copy is not available in this browser.'))};
+$('connectBtn').onclick=()=>toast('Discord OAuth needs the backend setup described in README.md.');
+$('createBtn').onclick=()=>toast('يلزم ربط Discord OAuth وخادم API قبل إنشاء القنوات فعلياً.');
+$('langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('langBtn').textContent=lang==='ar'?'English':'العربية';$('headline').innerHTML=lang==='ar'?'أنشئ سيرفر <span>Discord</span><br>بمجرد وصف بسيط.':'Build your <span>Discord server</span><br>with a simple description.';$('subhead').textContent=lang==='ar'?'اكتب نوع المجتمع الذي تريده، وسيحوّل الذكاء الاصطناعي فكرتك إلى هيكلة سيرفر.':'Tell us what kind of community you want. AI will turn your idea into a complete server structure.';$('describeTitle').textContent=lang==='ar'?'صف السيرفر متاعك':'Describe your server';$('previewTitle').textContent=lang==='ar'?'معاينة السيرفر':'Server preview';$('hint').textContent=lang==='ar'?'اكتب بالتونسي أو العربية أو الفرنسية أو الإنجليزية.':'Be as specific as you like. You can write in Arabic, English or French.';$('prompt').placeholder=lang==='ar'?'مثال: أنشئ سيرفر ألعاب فيه ترحيب وقوانين وإعلانات ودعم وقنوات صوتية...':'Example: Create a gaming server with welcome, rules, announcements, support and voice channels...';$('generateBtn').textContent=lang==='ar'?'✦ أنشئ الهيكلة':'✦ Generate structure';};
